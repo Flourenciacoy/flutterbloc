@@ -1,8 +1,8 @@
-import 'package:app2/bloc/Bloc_multiply.dart';
-import 'package:app2/state/State_multiply.dart';
+import 'package:app2/bloc/Bloc_calculator.dart';
+import 'package:app2/state/State_calculator.dart';
 import 'package:flutter/material.dart'; 
 import 'package:flutter_bloc/flutter_bloc.dart'; 
-import 'package:app2/event/Event_multiply.dart'; 
+import 'package:app2/event/Event_calculator.dart'; 
 
 class PagesMultiply extends StatefulWidget { 
   const PagesMultiply({super.key}); 
@@ -22,14 +22,14 @@ class _PagesMultiplyState extends State<PagesMultiply> {
 
   @override 
   Widget build(BuildContext context) { 
-      return BlocBuilder<Bloc_multiply, State_multiply>(
+      return BlocBuilder<Bloc_calculator, State_calculator>(
         builder: (context, state) {
           final int currentNumber = () {
             try {
               final n = (state as dynamic).number;
               if (n is int) return n;
             } catch (_) {}
-            return 1;
+            return 0;
           }();
           return _pagesMultiplyBody(context, currentNumber);
         },
@@ -63,7 +63,7 @@ body: Center(
       SizedBox(height: 20),
       ElevatedButton(onPressed: (){ 
         final value = int.tryParse(_controller.text) ?? 2;
-        context.read<Bloc_multiply>().add(Event_multiply_kaliNumber(value)); 
+        context.read<Bloc_calculator>().add(Event_calculator_multiply(value)); 
         }, 
       child: Text("Kali"), 
       ),

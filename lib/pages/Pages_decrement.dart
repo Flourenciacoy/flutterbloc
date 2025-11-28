@@ -1,8 +1,8 @@
-import 'package:app2/bloc/Bloc_decrement.dart';
-import 'package:app2/state/State_decrement.dart';
+import 'package:app2/bloc/Bloc_calculator.dart';
+import 'package:app2/state/State_calculator.dart';
 import 'package:flutter/material.dart'; 
 import 'package:flutter_bloc/flutter_bloc.dart'; 
-import 'package:app2/event/Event_decrement.dart'; 
+import 'package:app2/event/Event_calculator.dart'; 
 
 class PagesDecrement extends StatefulWidget { 
   const PagesDecrement({super.key}); 
@@ -22,7 +22,7 @@ class _PagesDecrementState extends State<PagesDecrement> {
 
   @override 
   Widget build(BuildContext context) { 
-      return BlocBuilder<Bloc_decrement, State_decrement>(
+      return BlocBuilder<Bloc_calculator, State_calculator>(
         builder: (context, state) {
           final int currentNumber = () {
             try {
@@ -63,7 +63,7 @@ body: Center(
       SizedBox(height: 20),
       ElevatedButton(onPressed: (){ 
         final value = int.tryParse(_controller.text) ?? 1;
-        context.read<Bloc_decrement>().add(Event_decrement_kurangNumber(value)); 
+        context.read<Bloc_calculator>().add(Event_calculator_subtract(value)); 
         }, 
       child: Text("Kurang"), 
       ),

@@ -1,6 +1,4 @@
-import 'package:app2/bloc/Bloc_increment';
-import 'package:app2/bloc/Bloc_decrement.dart';
-import 'package:app2/bloc/Bloc_multiply.dart';
+import 'package:app2/bloc/Bloc_calculator.dart';
 import 'package:app2/pages/Pages_increment.dart';
 import 'package:app2/pages/Pages_decrement.dart';
 import 'package:app2/pages/Pages_multiply.dart';
@@ -17,18 +15,8 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider<Bloc_increment>(
-          create: (context) => Bloc_increment(),
-        ),
-        BlocProvider<Bloc_decrement>(
-          create: (context) => Bloc_decrement(),
-        ),
-        BlocProvider<Bloc_multiply>(
-          create: (context) => Bloc_multiply(),
-        ),
-      ],
+    return BlocProvider(
+      create: (context) => Bloc_calculator(),
       child: MaterialApp(
         title: 'Latihan Flutter',
         theme: ThemeData(
