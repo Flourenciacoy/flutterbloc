@@ -1,0 +1,15 @@
+import 'package:flutter_bloc/flutter_bloc.dart'; 
+import 'package:app2/event/Event_increment.dart'; 
+import 'package:app2/state/State_increment.dart'; 
+
+class Bloc_increment extends Bloc<Event_increment, State_increment>{ 
+  int number = 0; Bloc_increment():super(State_increment_initial()){ 
+    on<Event_increment_tambahNumber>(onTambahNumber); 
+    } 
+
+void onTambahNumber(Event_increment_tambahNumber event, 
+Emitter<State_increment> emit){ 
+  number += event.value; 
+  emit(State_increment_update(number)); 
+  }
+}
